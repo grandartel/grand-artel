@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+{%- set root = "/posutochno/" if type == "day" else "/dlitelnaya-arenda/" %}
+<div class="hero"><div class="wrap">
+ <h1>{{ title }}</h1>
+ <p>Выберите район, станцию метро и количество комнат. Нужной квартиры нет в списке — напишите, подберём вручную.</p>
+ <div class="panel">
+  <div class="tabs"><a class="tab" href="/posutochno/" aria-pressed="{{ 'true' if type == 'day' else 'false' }}">Посуточно</a><a class="tab" href="/dlitelnaya-arenda/" aria-pressed="{{ 'true' if type == 'long' else 'false' }}">Длительная аренда</a></div>
+  <div class="filters">
+   <div><label for="fd">Район</label><select id="fd"><option value="">Все районы</option>{% for d in districts %}<option>{{ d.name }}</option>{% endfor %}</select></div>
+   <div><label for="fm">Станция метро</label><select id="fm"><option value="">Любая станция</option>{% for l in lines %}<optgroup label="{{ l.n }}">{% for s in l.s %}<option>{{ s }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+   <div><label for="fr">Комнат</label><select id="fr"><option value="">Любое</option><option>1</option><option>2</option><option>3</option><option value="4">4 и больше</option></select></div>
+   <button class="btn" type="button" id="go">Показать</button>
+  </div>
+ </div>
+</div></div>
+<section id="catalog"><div class="wrap">
+ <div class="head"><h2>{{ title }}</h2><span class="count" id="cnt"></span></div>
+ <nav class="chips" aria-label="Районы Киева">
+  <a href="{{ root }}" aria-current="{{ 'true' if not district else 'false' }}">Все районы</a>
+  {%- for d in districts %}<a href="{{ root }}{{ d.slug }}/" aria-current="{{ 'true' if district == d.name else 'false' }}">{{ d.name }}</a>{% endfor %}
+ </nav>
+ <div class="grid" id="list">
+  {%- for a in collections.apartments | pick(type, district) %}{% include "card.njk" %}{% endfor %}
+ </div>
+ <div class="empty" id="empty" hidden>По этим параметрам пока ничего нет. Измените фильтры или <a href="#contacts">напишите нам</a>, подберём вручную.</div>
+</div></section>
+{%- if seo_text %}<section class="seo"><div class="wrap"><div class="seo-text">{{ seo_text | paras | safe }}</div></div></section>{% endif %}

@@ -1,0 +1,112 @@
+---
+permalink: /admin/config.yml
+eleventyExcludeFromCollections: true
+---
+backend:
+  name: github
+  repo: grandartel/grand-artel
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+locale: ru
+media_folder: src/uploads
+public_folder: /uploads
+collections:
+  - name: pages
+    label: "Страницы и SEO"
+    label_singular: "страницу"
+    folder: src/pages
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    summary: "{% raw %}{{title}} — {{permalink}}{% endraw %}"
+    fields:
+      - {label: "Layout", name: layout, widget: hidden}
+      - {label: "Type", name: type, widget: hidden, required: false}
+      - {label: "District", name: district, widget: hidden, required: false}
+      - label: "1. Заголовок H1"
+        name: title
+        widget: string
+        hint: "Главный заголовок на странице, один на страницу. Пример: Квартиры посуточно на Печерске"
+      - label: "2. Title (заголовок в Google)"
+        name: seo_title
+        widget: string
+        required: false
+        hint: "До 60 символов. Ключевая фраза в начале, в конце название сайта. Пример: Квартиры посуточно на Печерске в Киеве — от 2200 ₴ | Grand Artel"
+      - label: "3. Description (описание в Google)"
+        name: seo_description
+        widget: text
+        required: false
+        hint: "До 155 символов. Что на странице и призыв к действию. Пример: Снять квартиру посуточно на Печерске: 1-3 комнаты, рядом метро. Чистые квартиры, быстрое заселение. Выберите и напишите нам."
+      - label: "4. Ключевая фраза (ваша заметка)"
+        name: keyword
+        widget: string
+        required: false
+        hint: "Главный запрос, под который продвигается страница. Google её не читает отсюда, она нужна вам. Эта фраза должна быть в Title, H1 и тексте. Пример: квартиры посуточно Печерск Киев"
+      - label: "5. Адрес страницы (URL)"
+        name: permalink
+        widget: string
+        hint: "Латиницей, начинается и заканчивается на /. Менять уже работающий адрес не стоит. Пример: /posutochno/pecherskiy/"
+      - label: "6. Картинка для соцсетей"
+        name: og_image
+        widget: image
+        required: false
+        hint: "Размер 1200x630. Показывается, когда ссылку отправляют в Telegram, Facebook, Viber."
+      - label: "7. Текст SEO-блока на странице"
+        name: seo_text
+        widget: text
+        required: false
+        hint: "150–300 слов, 2–3 абзаца. Абзацы разделяйте пустой строкой. Про район, метро, кому подойдёт. Ключевая фраза один раз в начале и один раз ниже, без повторов подряд."
+      - label: "SEO готово"
+        name: seo_done
+        widget: boolean
+        default: false
+        hint: "Отметьте, когда заполнены: H1, Title, Description, ключевая фраза, картинка, SEO-текст. Пустые поля сайт покажет в отчёте при сборке."
+  - name: apartments
+    label: "Квартиры"
+    label_singular: "квартиру"
+    folder: src/apartments
+    extension: md
+    format: frontmatter
+    create: true
+    summary: "{% raw %}{{title}} — {{price}} ₴{% endraw %}"
+    fields:
+      - label: "Тип аренды"
+        name: type
+        widget: select
+        options:
+          - label: "Посуточно"
+            value: day
+          - label: "Длительная аренда"
+            value: long
+      - {label: "Название", name: title, widget: string, hint: "Пример: Студия у Крещатика"}
+      - label: "Район"
+        name: district
+        widget: select
+        options:
+{%- for d in districts %}
+          - "{{ d.name }}"
+{%- endfor %}
+      - label: "Станция метро"
+        name: metro
+        widget: select
+        options:
+{%- for l in lines %}{% for s in l.s %}
+          - "{{ s }}"
+{%- endfor %}{% endfor %}
+      - {label: "Комнат", name: rooms, widget: number, value_type: int, min: 1}
+      - {label: "Цена, ₴ (за ночь или за месяц)", name: price, widget: number, value_type: int, min: 1}
+      - {label: "Фото", name: image, widget: image, required: false}
+  - name: settings
+    label: "Настройки"
+    files:
+      - label: "Контакты сайта"
+        name: site
+        file: src/_data/site.json
+        fields:
+          - {label: "Название", name: name, widget: string}
+          - {label: "Адрес сайта", name: url, widget: string}
+          - {label: "Телефон", name: phone, widget: string, hint: "Пример: +380501234567"}
+          - {label: "Telegram", name: telegram, widget: string, hint: "Пример: https://t.me/username"}
+          - {label: "Город", name: city, widget: string}

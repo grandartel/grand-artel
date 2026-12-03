@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<div class="hero"><div class="wrap">
+ <h1>{{ title }}</h1>
+ <p>Выберите район, станцию метро и количество комнат. Нужной квартиры нет в списке — напишите, подберём вручную.</p>
+ <div class="panel"><div class="tabs"><a class="tab" href="/posutochno/" aria-pressed="true">Посуточно</a><a class="tab" href="/dlitelnaya-arenda/" aria-pressed="false">Длительная аренда</a></div>
+ <p class="meta" style="margin:0">Откройте нужный раздел и отфильтруйте по району, метро и комнатам.</p></div>
+</div></div>
+{%- for blk in [{t:"Квартиры посуточно", u:"/posutochno/", ty:"day"}, {t:"Длительная аренда", u:"/dlitelnaya-arenda/", ty:"long"}] %}
+<section><div class="wrap">
+ <div class="head"><h2>{{ blk.t }}</h2><a class="btn ghost" href="{{ blk.u }}">Смотреть все</a></div>
+ <div class="grid">{% for a in collections.apartments | pick(blk.ty) %}{% if loop.index <= 6 %}{% include "card.njk" %}{% endif %}{% endfor %}</div>
+</div></section>
+{%- endfor %}
+{%- if seo_text %}<section class="seo"><div class="wrap"><div class="seo-text">{{ seo_text | paras | safe }}</div></div></section>{% endif %}
