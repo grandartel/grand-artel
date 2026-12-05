@@ -29,6 +29,7 @@
   <a href="/#owners">Сдать квартиру</a>
   <a class="cta" href="#contacts">Связаться</a>
  </nav>
+ <a class="phone" href="tel:{{ site.phone }}" aria-label="Позвонить"><span class="ico">📞</span> {{ site.phone.slice(0,3) }} ({{ site.phone.slice(3,6) }}) {{ site.phone.slice(6,9) }}-{{ site.phone.slice(9,11) }}-{{ site.phone.slice(11,13) }}</a>
 </div></header>
 {{ content | safe }}
 <section class="dark" id="owners"><div class="wrap two">
@@ -56,9 +57,11 @@
 <section id="contacts"><div class="wrap">
  <h2>Контакты</h2>
  <p class="meta">Звоните или пишите, отвечаем быстро.</p>
+ <p class="bigphone"><a href="tel:{{ site.phone }}">{{ site.phone.slice(0,3) }} ({{ site.phone.slice(3,6) }}) {{ site.phone.slice(6,9) }}-{{ site.phone.slice(9,11) }}-{{ site.phone.slice(11,13) }}</a></p>
  <p><a class="btn" href="tel:{{ site.phone }}">Позвонить</a> <a class="btn ghost" href="{{ site.telegram }}">Telegram</a></p>
 </div></section>
 <footer><div class="wrap">© Grand Artel, Киев. grandartel.com.ua</div></footer>
+<a class="callfab" href="tel:{{ site.phone }}">📞 Позвонить</a>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
