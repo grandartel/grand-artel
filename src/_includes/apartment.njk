@@ -30,7 +30,10 @@ layout: base.njk
    <a class="more" href="#owners">Оставить заявку</a>
   </aside>
  </div>
- {%- if description %}<div class="seo-text">{{ description | paras | safe }}</div>{% endif %}
+ <div class="seo-text">
+ {%- if description %}{{ description | paras | safe }}
+ {%- else %}<p>{{ rooms }}-комнатная квартира {{ "посуточно" if type == "day" else "на длительный срок" }} в Киеве, район {{ district }}, рядом станция метро «{{ metro }}».{% if area %} Площадь — {{ area }} м².{% endif %}{% if floor %} Этаж: {{ floor }}.{% endif %} Стоимость — {{ price | money }} ₴ {{ "за сутки" if type == "day" else "в месяц" }}.</p><p>Позвоните или напишите нам: уточним свободные даты, условия и ответим на вопросы.</p>{% endif %}
+ </div>
  {%- if amenities and amenities.length %}<h2 class="sub">Удобства</h2><ul class="amen">{% for a in amenities %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
 </div></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Apartment","name":{{ title | json | safe }},"url":"{{ site.url }}{{ page.url }}","numberOfRooms":{{ rooms }}{% if area %},"floorSize":{"@type":"QuantitativeValue","value":{{ area }},"unitCode":"MTK"}{% endif %}{% if og_image %},"image":"{{ site.url }}{{ og_image }}"{% endif %},"address":{"@type":"PostalAddress","addressLocality":"Киев","addressCountry":"UA"}}</script>

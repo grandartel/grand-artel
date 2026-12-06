@@ -89,3 +89,6 @@ a.ph{text-decoration:none;overflow:hidden}
 .apt .seo-text{margin-bottom:20px}.sub{font-size:20px;margin:0 0 10px}
 .amen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.amen li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
 @media(max-width:820px){.apt-grid{grid-template-columns:1fr}.buy{position:static}}
+
+#phonetoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:16px 24px;border-radius:14px;font:600 18px Onest,sans-serif;box-shadow:0 10px 30px rgba(14,47,54,.4);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+#phonetoast.show{opacity:1;transform:translate(-50%,0)}
