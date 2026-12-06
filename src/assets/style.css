@@ -92,3 +92,10 @@ a.ph{text-decoration:none;overflow:hidden}
 
 #phonetoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:16px 24px;border-radius:14px;font:600 18px Onest,sans-serif;box-shadow:0 10px 30px rgba(14,47,54,.4);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 #phonetoast.show{opacity:1;transform:translate(-50%,0)}
+.gal a{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(5,20,24,.94);display:flex;align-items:center;justify-content:center;z-index:100}
+#lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.28)}
+#lb .lbx{top:16px;right:16px}#lb .lbp{left:14px;top:50%;margin-top:-24px}#lb .lbn{right:14px;top:50%;margin-top:-24px}
+#lb .lbc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfe0e2;font:500 14px Onest,sans-serif}

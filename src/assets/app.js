@@ -37,3 +37,27 @@
   toast(f);
  });
 })();
+
+/* Галерея на странице квартиры: просмотр фото на весь экран, стрелки, свайп */
+(function(){
+ var links=[].slice.call(document.querySelectorAll(".gal a"));
+ if(!links.length)return;
+ var i=0,box=document.createElement("div");
+ box.id="lb";box.hidden=true;
+ box.innerHTML='<button class="lbx" type="button" aria-label="Закрыть">×</button><button class="lbp" type="button" aria-label="Назад">‹</button><img alt=""><button class="lbn" type="button" aria-label="Вперёд">›</button><div class="lbc"></div>';
+ document.body.appendChild(box);
+ var img=box.querySelector("img"),cnt=box.querySelector(".lbc");
+ function show(n){i=(n+links.length)%links.length;img.src=links[i].href;img.alt=links[i].querySelector("img").alt;cnt.textContent=(i+1)+" / "+links.length}
+ function open(n){show(n);box.hidden=false;document.body.style.overflow="hidden"}
+ function close(){box.hidden=true;document.body.style.overflow=""}
+ links.forEach(function(a,n){a.addEventListener("click",function(e){e.preventDefault();open(n)})});
+ box.querySelector(".lbx").addEventListener("click",close);
+ box.querySelector(".lbp").addEventListener("click",function(){show(i-1)});
+ box.querySelector(".lbn").addEventListener("click",function(){show(i+1)});
+ box.addEventListener("click",function(e){if(e.target===box)close()});
+ document.addEventListener("keydown",function(e){if(box.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
+ var x0=null;
+ box.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+ box.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
+ if(links.length<2){box.querySelector(".lbp").hidden=true;box.querySelector(".lbn").hidden=true}
+})();
