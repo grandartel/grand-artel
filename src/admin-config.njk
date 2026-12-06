@@ -80,7 +80,7 @@ collections:
             value: day
           - label: "Длительная аренда"
             value: long
-      - {label: "Название", name: title, widget: string, hint: "Пример: Студия у Крещатика"}
+      - {label: "Название (это H1 страницы квартиры)", name: title, widget: string, hint: "Пример: Студия у Крещатика. Названия не должны повторяться."}
       - label: "Район"
         name: district
         widget: select
@@ -97,7 +97,40 @@ collections:
 {%- endfor %}{% endfor %}
       - {label: "Комнат", name: rooms, widget: number, value_type: int, min: 1}
       - {label: "Цена, ₴ (за ночь или за месяц)", name: price, widget: number, value_type: int, min: 1}
-      - {label: "Фото", name: image, widget: image, required: false}
+      - {label: "Площадь, м²", name: area, widget: number, value_type: int, required: false}
+      - {label: "Этаж", name: floor, widget: string, required: false, hint: "Пример: 5 из 9"}
+      - {label: "Гостей до (для посуточной)", name: guests, widget: number, value_type: int, required: false}
+      - {label: "Залог (для длительной)", name: deposit, widget: string, required: false, hint: "Пример: 1 месяц"}
+      - {label: "Главное фото", name: image, widget: image, required: false, hint: "Горизонтальное фото, лучше 1600x1000."}
+      - label: "Ещё фото"
+        name: gallery
+        widget: list
+        required: false
+        field: {label: "Фото", name: photo, widget: image}
+      - label: "Удобства"
+        name: amenities
+        widget: select
+        multiple: true
+        required: false
+        options: ["Wi-Fi", "Кондиционер", "Стиральная машина", "Посудомоечная машина", "Кухня", "Холодильник", "Телевизор", "Фен", "Утюг", "Балкон", "Лифт", "Парковка", "Резервное питание", "Можно с животными"]
+      - label: "Описание квартиры"
+        name: description
+        widget: text
+        required: false
+        hint: "2-3 абзаца, разделяйте пустой строкой. Что внутри, что рядом, кому подойдёт. Пример: Уютная студия в пяти минутах от Крещатика. Свежий ремонт, большая кровать, кухня с техникой. Рядом кафе, магазины и метро."
+      - label: "SEO: Title (заголовок в Google)"
+        name: seo_title
+        widget: string
+        required: false
+        hint: "До 60 символов. Если пусто, сайт соберёт сам. Пример: Студия у Крещатика посуточно — 1500 ₴ | Grand Artel"
+      - label: "SEO: Description"
+        name: seo_description
+        widget: text
+        required: false
+        hint: "До 155 символов. Если пусто, сайт соберёт сам. Пример: Студия у метро Крещатик посуточно: кухня, Wi-Fi, быстрое заселение. Позвоните или напишите."
+      - {label: "SEO: ключевая фраза (ваша заметка)", name: keyword, widget: string, required: false, hint: "Пример: студия посуточно Крещатик"}
+      - {label: "SEO: адрес страницы (URL)", name: permalink, widget: string, required: false, hint: "Латиницей, с / в начале и конце. Если пусто, сайт сделает сам из названия. Пример: /kvartira/studiya-u-kreshchatika/"}
+      - {label: "SEO: картинка для соцсетей", name: og_image, widget: image, required: false, hint: "Если пусто, возьмётся главное фото."}
   - name: settings
     label: "Настройки"
     files:

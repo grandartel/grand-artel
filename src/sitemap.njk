@@ -7,4 +7,7 @@ eleventyExcludeFromCollections: true
 {%- for p in collections.pages %}
 <url><loc>{{ site.url }}{{ p.url }}</loc></url>
 {%- endfor %}
+{%- for p in collections.apartments %}
+<url><loc>{{ site.url }}{{ p.url }}</loc></url>
+{%- endfor %}
 </urlset>

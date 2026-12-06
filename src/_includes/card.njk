@@ -1,11 +1,11 @@
 {%- set c = a.metro | lineColor(lines) %}
 <article class="card" data-d="{{ a.district }}" data-m="{{ a.metro }}" data-r="{{ a.rooms }}">
- <div class="ph" style="--c1:{{ c }};--c2:#0e2f36">{% if a.image %}<img src="{{ a.image }}" alt="{{ a.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover">{% else %}Фото скоро{% endif %}</div>
+ <a class="ph" href="{{ a.page.url }}" style="--c1:{{ c }};--c2:#0e2f36">{% if a.image %}<img src="{{ a.image }}" alt="{{ a.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover">{% else %}Фото скоро{% endif %}</a>
  <div class="in">
-  <h3>{{ a.title }}</h3>
+  <h3><a href="{{ a.page.url }}">{{ a.title }}</a></h3>
   <div class="meta">{{ a.district }} район</div>
   <div class="meta"><span class="dot" style="background:{{ c }}"></span>м. {{ a.metro }} · {{ a.rooms }} комн.</div>
   <div class="price">{{ a.price | money }} ₴ <small>{{ "/ сутки" if a.type == "day" else "/ месяц" }}</small></div>
-  <a class="btn" href="#contacts" style="margin-top:10px;text-align:center">Узнать подробнее</a>
+  <a class="btn" href="{{ a.page.url }}" style="margin-top:10px;text-align:center">Узнать подробнее</a>
  </div>
 </article>

@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+{%- set root = "/posutochno/" if type == "day" else "/dlitelnaya-arenda/" %}
+{%- set c = metro | lineColor(lines) %}
+<section class="apt"><div class="wrap">
+ <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> › <a href="{{ root }}">{{ "Посуточно" if type == "day" else "Длительная аренда" }}</a> › <span>{{ title }}</span></nav>
+ <h1>{{ title }}</h1>
+ <p class="meta"><span class="dot" style="background:{{ c }}"></span>м. {{ metro }} · {{ district }} район</p>
+ <div class="apt-grid">
+  <div>
+   {%- if image or gallery %}
+   <div class="gal">
+    {%- if image %}<a href="{{ image }}" target="_blank" rel="noopener"><img src="{{ image }}" alt="{{ title }}"></a>{% endif %}
+    {%- for g in gallery %}<a href="{{ g }}" target="_blank" rel="noopener"><img src="{{ g }}" alt="{{ title }}, фото {{ loop.index }}" loading="lazy"></a>{% endfor %}
+   </div>
+   {%- else %}<div class="ph big" style="--c1:{{ c }};--c2:#0e2f36">Фото скоро</div>{% endif %}
+  </div>
+  <aside class="panel buy">
+   <div class="price">{{ price | money }} ₴ <small>{{ "/ сутки" if type == "day" else "/ месяц" }}</small></div>
+   <dl class="params">
+    <dt>Комнат</dt><dd>{{ rooms }}</dd>
+    {%- if area %}<dt>Площадь</dt><dd>{{ area }} м²</dd>{% endif %}
+    {%- if floor %}<dt>Этаж</dt><dd>{{ floor }}</dd>{% endif %}
+    {%- if guests %}<dt>Гостей</dt><dd>до {{ guests }}</dd>{% endif %}
+    {%- if deposit %}<dt>Залог</dt><dd>{{ deposit }}</dd>{% endif %}
+   </dl>
+   <a class="btn" href="tel:{{ site.phone }}" style="display:block;text-align:center">Позвонить</a>
+   <a class="btn ghost" href="{{ site.telegram }}" style="display:block;text-align:center;margin-top:8px">Написать в Telegram</a>
+   <a class="more" href="#owners">Оставить заявку</a>
+  </aside>
+ </div>
+ {%- if description %}<div class="seo-text">{{ description | paras | safe }}</div>{% endif %}
+ {%- if amenities and amenities.length %}<h2 class="sub">Удобства</h2><ul class="amen">{% for a in amenities %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+</div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Apartment","name":{{ title | json | safe }},"url":"{{ site.url }}{{ page.url }}","numberOfRooms":{{ rooms }}{% if area %},"floorSize":{"@type":"QuantitativeValue","value":{{ area }},"unitCode":"MTK"}{% endif %}{% if og_image %},"image":"{{ site.url }}{{ og_image }}"{% endif %},"address":{"@type":"PostalAddress","addressLocality":"Киев","addressCountry":"UA"}}</script>

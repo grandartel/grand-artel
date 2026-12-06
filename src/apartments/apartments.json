@@ -1,1 +1,1 @@
-{ "tags": "apartments", "permalink": false }
+{ "tags": "apartments", "layout": "apartment.njk" }
