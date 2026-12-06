@@ -1,3 +1,4 @@
+{%- macro ph(p) %}{{ p.slice(0,3) }} ({{ p.slice(3,6) }}) {{ p.slice(6,9) }}-{{ p.slice(9,11) }}-{{ p.slice(11,13) }}{% endmacro -%}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -57,7 +58,7 @@
 <section id="contacts"><div class="wrap">
  <h2>Контакты</h2>
  <p class="meta">Звоните или пишите, отвечаем быстро.</p>
- <p class="bigphone"><a href="tel:{{ site.phone }}">{{ site.phone.slice(0,3) }} ({{ site.phone.slice(3,6) }}) {{ site.phone.slice(6,9) }}-{{ site.phone.slice(9,11) }}-{{ site.phone.slice(11,13) }}</a></p>
+ <p class="bigphone"><a href="tel:{{ site.phone }}">{{ ph(site.phone) }}</a>{% if site.phone2 %}<a href="tel:{{ site.phone2 }}">{{ ph(site.phone2) }}</a>{% endif %}</p>
  <p><a class="btn" href="tel:{{ site.phone }}">Позвонить</a> <a class="btn ghost" href="{{ site.telegram }}">Telegram</a></p>
 </div></section>
 <footer><div class="wrap">© Grand Artel, Киев. grandartel.com.ua</div></footer>

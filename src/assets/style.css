@@ -99,3 +99,4 @@ a.ph{text-decoration:none;overflow:hidden}
 #lb button:hover{background:rgba(255,255,255,.28)}
 #lb .lbx{top:16px;right:16px}#lb .lbp{left:14px;top:50%;margin-top:-24px}#lb .lbn{right:14px;top:50%;margin-top:-24px}
 #lb .lbc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfe0e2;font:500 14px Onest,sans-serif}
+.bigphone{display:flex;flex-wrap:wrap;gap:6px 28px}
