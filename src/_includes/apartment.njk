@@ -42,6 +42,7 @@ layout: base.njk
   <h2 class="sub">Расположение на карте</h2>
   <p class="addr">{{ address }}</p>
   <div class="map"><iframe src="https://maps.google.com/maps?q={{ address | urlencode }}&amp;z=16&amp;output=embed" title="Карта: {{ address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <p class="maplink"><a href="https://www.google.com/maps/search/?api=1&amp;query={{ address | urlencode }}" target="_blank" rel="noopener">Открыть в Google Картах</a></p>
  </div>
  {%- endif %}
  {%- if reviews and reviews.length %}
