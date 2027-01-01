@@ -37,5 +37,18 @@ layout: base.njk
  {%- else %}<p>{{ rooms }}-комнатная квартира {{ "посуточно" if type == "day" else "на длительный срок" }} в Киеве, район {{ district }}, рядом станция метро «{{ metro }}».{% if area %} Площадь — {{ area }} м².{% endif %}{% if floor %} Этаж: {{ floor }}.{% endif %} Стоимость — {{ price | money }} ₴ {{ "за сутки" if type == "day" else "в месяц" }}.</p><p>Позвоните или напишите нам: уточним свободные даты, условия и ответим на вопросы.</p>{% endif %}
  </div>
  {%- if amenities and amenities.length %}<h2 class="sub">Удобства</h2><ul class="amen">{% for a in amenities %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+ {%- if address %}
+ <div class="block-more">
+  <h2 class="sub">Расположение на карте</h2>
+  <p class="addr">{{ address }}</p>
+  <div class="map"><iframe src="https://maps.google.com/maps?q={{ address | urlencode }}&amp;z=16&amp;output=embed" title="Карта: {{ address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+ </div>
+ {%- endif %}
+ {%- if reviews and reviews.length %}
+ <div class="block-more">
+  <h2 class="sub">Отзывы гостей</h2>
+  <div class="reviews">{% for r in reviews %}<blockquote class="rev"><p>{{ r.text }}</p><footer>{{ r.name }}{% if r.date %}, {{ r.date }}{% endif %}</footer></blockquote>{% endfor %}</div>
+ </div>
+ {%- endif %}
 </div></section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Apartment","name":{{ title | json | safe }},"url":"{{ site.url }}{{ page.url }}","numberOfRooms":{{ rooms }}{% if area %},"floorSize":{"@type":"QuantitativeValue","value":{{ area }},"unitCode":"MTK"}{% endif %}{% if og_image %},"image":"{{ site.url }}{{ og_image }}"{% endif %},"address":{"@type":"PostalAddress","addressLocality":"Киев","addressCountry":"UA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Apartment","name":{{ title | json | safe }},"url":"{{ site.url }}{{ page.url }}","numberOfRooms":{{ rooms }}{% if area %},"floorSize":{"@type":"QuantitativeValue","value":{{ area }},"unitCode":"MTK"}{% endif %}{% if og_image %},"image":"{{ site.url }}{{ og_image }}"{% endif %},"address":{"@type":"PostalAddress"{% if address %},"streetAddress":{{ address | json | safe }}{% endif %},"addressLocality":"Киев","addressCountry":"UA"}}</script>
