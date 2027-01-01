@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={{ build }}">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"{{ site.name }}","url":"{{ site.url }}","telephone":"{{ site.phone }}","address":{"@type":"PostalAddress","addressLocality":"Киев","addressCountry":"UA"}}</script>
 </head>
 <body>
@@ -54,7 +54,7 @@
   </div>
   <div><label for="m">Адрес, район, комнаты, бюджет</label><textarea id="m" name="message" rows="4"></textarea></div>
   <button class="btn" type="submit">Отправить заявку</button>
-  <p class="meta" id="zayavka-msg" role="status" hidden></p>
+  <div class="fmsg" id="zayavka-msg" role="status" aria-live="polite" hidden></div>
  </form>
 </div></section>
 <section id="contacts"><div class="wrap">
@@ -65,6 +65,6 @@
 </div></section>
 <footer><div class="wrap">© Grand Artel, Киев. grandartel.com.ua</div></footer>
 <a class="callfab" href="tel:{{ site.phone }}">📞 Позвонить</a>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={{ build }}" defer></script>
 </body>
 </html>

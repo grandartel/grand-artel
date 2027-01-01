@@ -62,22 +62,28 @@
  if(links.length<2){box.querySelector(".lbp").hidden=true;box.querySelector(".lbn").hidden=true}
 })();
 
-/* Форма заявки: отправляем без перезагрузки страницы и показываем ответ прямо в форме */
+/* Форма заявки: отправляем без перезагрузки страницы и показываем понятный ответ прямо в форме */
 (function(){
  var f=document.getElementById("zayavka");
  if(!f||!window.fetch||!window.FormData)return;
  var msg=document.getElementById("zayavka-msg"),btn=f.querySelector("button[type=submit]");
- function say(t){msg.textContent=t;msg.hidden=false}
+ var fields=[].slice.call(f.children).filter(function(el){return el!==msg&&el.tagName!=="INPUT"&&!el.hidden});
+ var ERR="<b>Заявка не отправилась</b>Пожалуйста, попробуйте ещё раз или позвоните нам по телефону ниже.";
+ function say(kind,html){msg.className="fmsg "+kind;msg.innerHTML=html;msg.hidden=false}
+ function showFields(on){fields.forEach(function(el){el.hidden=!on})}
  f.addEventListener("submit",function(e){
   e.preventDefault();
-  btn.disabled=true;say("Отправляем…");
+  btn.disabled=true;say("wait","Отправляем заявку…");
   fetch(f.action,{method:"POST",body:new FormData(f),headers:{"X-Requested-With":"fetch"}})
    .then(function(r){return r.json()})
    .then(function(d){
-    if(d&&d.ok){f.reset();say("Спасибо! Заявка отправлена, я свяжусь с вами в течение дня.")}
-    else{say("Не получилось отправить. Пожалуйста, позвоните или напишите нам по контактам ниже.")}
+    if(d&&d.ok){
+     f.reset();showFields(false);
+     say("ok","<b>Спасибо, заявка принята!</b>Мы свяжемся с вами в течение дня.<br><a href=\"#\" id=\"zayavka-again\">Отправить ещё одну заявку</a>");
+     document.getElementById("zayavka-again").addEventListener("click",function(ev){ev.preventDefault();msg.hidden=true;showFields(true)});
+    } else say("err",ERR);
    })
-   .catch(function(){say("Не получилось отправить. Пожалуйста, позвоните или напишите нам по контактам ниже.")})
-   .then(function(){btn.disabled=false});
+   .catch(function(){say("err",ERR)})
+   .then(function(){btn.disabled=false;msg.scrollIntoView({block:"nearest",behavior:"smooth"})});
  });
 })();
