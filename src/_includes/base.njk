@@ -61,7 +61,7 @@
  <h2>Контакты</h2>
  <p class="meta">Звоните или пишите, отвечаем быстро.</p>
  <p class="bigphone"><a href="tel:{{ site.phone }}">{{ ph(site.phone) }}</a>{% if site.phone2 %}<a href="tel:{{ site.phone2 }}">{{ ph(site.phone2) }}</a>{% endif %}</p>
- <p><a class="btn" href="tel:{{ site.phone }}">Позвонить</a> <a class="btn ghost" href="{{ site.telegram }}">Telegram</a></p>
+ <p><a class="btn" href="tel:{{ site.phone }}">Позвонить</a>{% if site.telegram %} <a class="btn ghost" href="{{ site.telegram }}">Telegram</a>{% endif %}</p>
 </div></section>
 <footer><div class="wrap">© Grand Artel, Киев. grandartel.com.ua</div></footer>
 <a class="callfab" href="tel:{{ site.phone }}">📞 Позвонить</a>
