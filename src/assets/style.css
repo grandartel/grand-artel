@@ -81,7 +81,7 @@ footer{padding:28px 0;color:var(--muted);font-size:14px}
 
 .card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
 a.ph{text-decoration:none;overflow:hidden}
-.apt{padding-top:28px}.crumbs{font-size:14px;color:var(--muted);margin-bottom:12px}.crumbs a{color:var(--muted)}
+.apt{padding-top:28px}.crumbs{font-size:14px;color:var(--muted);margin-bottom:12px}.crumbs a{color:var(--muted);padding:0;border-radius:0;font-size:inherit;font-weight:inherit}.crumbs a:hover{background:none;text-decoration:underline}
 .apt h1{font-size:clamp(24px,4vw,36px);margin-bottom:6px}
 .apt-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start;margin:18px 0 26px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
