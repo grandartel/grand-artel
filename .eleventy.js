@@ -1,6 +1,7 @@
 module.exports = function (cfg) {
   cfg.addPassthroughCopy({ "src/assets": "assets" });
   cfg.addPassthroughCopy({ "src/uploads": "uploads" });
+  cfg.addPassthroughCopy({ "src/zayavka.php": "zayavka.php" }); // приём заявок с формы
   cfg.addFilter("pick", (list, type, district) =>
     list.map(i => i.data).filter(a => (!type || a.type === type) && (!district || a.district === district)));
   cfg.addFilter("money", n => Number(n).toLocaleString("ru-RU"));

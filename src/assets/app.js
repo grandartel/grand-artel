@@ -61,3 +61,23 @@
  box.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
  if(links.length<2){box.querySelector(".lbp").hidden=true;box.querySelector(".lbn").hidden=true}
 })();
+
+/* Форма заявки: отправляем без перезагрузки страницы и показываем ответ прямо в форме */
+(function(){
+ var f=document.getElementById("zayavka");
+ if(!f||!window.fetch||!window.FormData)return;
+ var msg=document.getElementById("zayavka-msg"),btn=f.querySelector("button[type=submit]");
+ function say(t){msg.textContent=t;msg.hidden=false}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  btn.disabled=true;say("Отправляем…");
+  fetch(f.action,{method:"POST",body:new FormData(f),headers:{"X-Requested-With":"fetch"}})
+   .then(function(r){return r.json()})
+   .then(function(d){
+    if(d&&d.ok){f.reset();say("Спасибо! Заявка отправлена, я свяжусь с вами в течение дня.")}
+    else{say("Не получилось отправить. Пожалуйста, позвоните или напишите нам по контактам ниже.")}
+   })
+   .catch(function(){say("Не получилось отправить. Пожалуйста, позвоните или напишите нам по контактам ниже.")})
+   .then(function(){btn.disabled=false});
+ });
+})();

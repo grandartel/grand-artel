@@ -8,6 +8,7 @@
 {%- set dsc = seo_description or "Аренда квартир в Киеве: посуточно и на длительный срок. Выбор по району, станции метро и количеству комнат." %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ dsc }}">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ t }}">
@@ -43,9 +44,9 @@
    <li>Организую просмотр и помогу с договором.</li>
   </ol>
  </div>
- <form class="f" name="zayavka" method="POST" data-netlify="true" netlify-honeypot="bot">
-  <input type="hidden" name="form-name" value="zayavka">
-  <p hidden><label>Не заполняйте <input name="bot"></label></p>
+ <form class="f" id="zayavka" name="zayavka" method="POST" action="/zayavka.php">
+  <input type="hidden" name="page" value="{{ page.url }}">
+  <p hidden><label>Не заполняйте <input name="bot" tabindex="-1" autocomplete="off"></label></p>
   <div><label for="k">Что вам нужно</label><select id="k" name="kind"><option>Ищу квартиру</option><option>Сдаю квартиру</option></select></div>
   <div class="row">
    <div><label for="n">Имя</label><input id="n" name="name" required></div>
@@ -53,6 +54,7 @@
   </div>
   <div><label for="m">Адрес, район, комнаты, бюджет</label><textarea id="m" name="message" rows="4"></textarea></div>
   <button class="btn" type="submit">Отправить заявку</button>
+  <p class="meta" id="zayavka-msg" role="status" hidden></p>
  </form>
 </div></section>
 <section id="contacts"><div class="wrap">
