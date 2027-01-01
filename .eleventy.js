@@ -1,6 +1,7 @@
 module.exports = function (cfg) {
   cfg.addPassthroughCopy({ "src/assets": "assets" });
   cfg.addPassthroughCopy({ "src/uploads": "uploads" });
+  cfg.addGlobalData("build", () => String(Date.now())); // чтобы браузер брал свежие style.css и app.js
   cfg.addPassthroughCopy({ "src/zayavka.php": "zayavka.php" }); // приём заявок с формы
   cfg.addFilter("pick", (list, type, district) =>
     list.map(i => i.data).filter(a => (!type || a.type === type) && (!district || a.district === district)));

@@ -61,6 +61,11 @@ footer{padding:28px 0;color:var(--muted);font-size:14px}
 .seo{padding-top:0}.seo-text{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;max-width:820px}
 .hero .wrap>h1{margin-bottom:0}
 [hidden]{display:none!important}
+.fmsg{padding:14px 16px;border-radius:10px;font-size:16px;line-height:1.4}
+.fmsg.ok{background:#e6f6ec;color:#15613a;border:1px solid #9fd8b4}
+.fmsg.err{background:#fdecec;color:#9b1c1c;border:1px solid #f2b3b3}
+.fmsg.wait{background:#f1f4f5;color:var(--ink);border:1px solid var(--line)}
+.fmsg b{display:block;font-size:18px;margin-bottom:4px}
 
 .phone{font:700 20px Unbounded,sans-serif;color:#fff;text-decoration:none;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:99px;white-space:nowrap}
 .phone:hover{filter:brightness(1.07)}
