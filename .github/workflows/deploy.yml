@@ -24,14 +24,20 @@ jobs:
       - name: Собрать сайт (Eleventy)
         run: npm run build
 
-      - name: Вставить почту для заявок с формы
+      - name: Вставить почту и Телеграм-бота для заявок с формы
         env:
           LEAD_EMAIL: ${{ secrets.LEAD_EMAIL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           if [ -n "$LEAD_EMAIL" ]; then
             sed -i "s|__LEAD_EMAIL__|$LEAD_EMAIL|" _site/zayavka.php
           else
             echo "::warning::Секрет LEAD_EMAIL не задан, форма заявок не будет отправлять письма"
+          fi
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            sed -i "s|__TG_TOKEN__|$TELEGRAM_BOT_TOKEN|" _site/zayavka.php
+          else
+            echo "::warning::Секрет TELEGRAM_BOT_TOKEN не задан, заявки не будут приходить в Телеграм"
           fi
 
       - name: Загрузить готовый сайт на CityHost по FTP
@@ -42,3 +48,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./_site/
           server-dir: ./www/grandartel.com.ua/
+
+      - name: Подключить Телеграм-бота (узнать чат владельца)
+        run: |
+          echo "Статус бота: $(curl -s --max-time 30 'https://grandartel.com.ua/zayavka.php?tg=setup' || echo 'site_unreachable')"
