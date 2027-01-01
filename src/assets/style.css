@@ -106,3 +106,8 @@ a.ph{text-decoration:none;overflow:hidden}
 #lb .lbx{top:16px;right:16px}#lb .lbp{left:14px;top:50%;margin-top:-24px}#lb .lbn{right:14px;top:50%;margin-top:-24px}
 #lb .lbc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfe0e2;font:500 14px Onest,sans-serif}
 .bigphone{display:flex;flex-wrap:wrap;gap:6px 28px}
+
+.block-more{margin-top:28px;max-width:820px}.addr{margin:0 0 10px;color:var(--muted);font-size:15px}
+.map{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--line)}.map iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:600px){.map{aspect-ratio:4/3}}
+.reviews{display:grid;gap:12px}.rev{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}.rev p{margin:0 0 8px}.rev footer{font-size:14px;color:var(--muted)}
