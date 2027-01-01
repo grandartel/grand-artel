@@ -24,6 +24,16 @@ jobs:
       - name: Собрать сайт (Eleventy)
         run: npm run build
 
+      - name: Вставить почту для заявок с формы
+        env:
+          LEAD_EMAIL: ${{ secrets.LEAD_EMAIL }}
+        run: |
+          if [ -n "$LEAD_EMAIL" ]; then
+            sed -i "s|__LEAD_EMAIL__|$LEAD_EMAIL|" _site/zayavka.php
+          else
+            echo "::warning::Секрет LEAD_EMAIL не задан, форма заявок не будет отправлять письма"
+          fi
+
       - name: Загрузить готовый сайт на CityHost по FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
